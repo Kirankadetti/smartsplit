@@ -1,9 +1,17 @@
 // In-memory database for SplitSmart
 // In production, replace with PostgreSQL/MongoDB
-
+const mongoose = require("mongoose");
 const { v4: uuidv4 } = require('uuid');
 const bcrypt = require('bcryptjs');
-
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("MongoDB connected");
+  } catch (err) {
+    console.error("MongoDB error:", err);
+  }
+};
+connectDB();
 const db = {
   users: [],
   groups: [],
@@ -11,7 +19,6 @@ const db = {
   settlements: [],
   groupMembers: []
 };
-
 // Seed demo data
 async function seedData() {
   const passwordHash = await bcrypt.hash('password123', 10);
