@@ -3,6 +3,7 @@
 const mongoose = require("mongoose");
 const { v4: uuidv4 } = require('uuid');
 const bcrypt = require('bcryptjs');
+
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
@@ -11,6 +12,8 @@ const connectDB = async () => {
     console.error("MongoDB error:", err);
   }
 };
+
+// 👇 THIS LINE WAS MISSING
 connectDB();
 const db = {
   users: [],
