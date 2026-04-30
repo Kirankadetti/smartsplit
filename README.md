@@ -1,3 +1,4 @@
+
 # SplitSmart 💸
 
 > A full-stack expense splitting web app — split bills, track balances, and settle up smart.
