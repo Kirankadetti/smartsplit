@@ -30,6 +30,16 @@ export default function GroupDetail() {
     const bRes = await groupsAPI.getBalances(id);
     setBalances(bRes.data);
   };
+  const handleDeleteGroup = async () => {
+  if (!window.confirm("Delete this group?")) return;
+
+  try {
+    await groupsAPI.delete(id);
+    navigate("/");
+  } catch (err) {
+    alert("Failed to delete group");
+  }
+};
 
   if (loading || !group) return <div className="layout"><Navbar /><div className="loading-screen"><div className="spinner" /></div></div>;
 
@@ -39,12 +49,26 @@ export default function GroupDetail() {
       <main className="main">
         <Link to="/" className="back-link">← Back to groups</Link>
         <div className="group-detail-header">
-          <div className="group-detail-title">
-            <h1>{group.name}</h1>
-            <p>{group.description} · {group.members?.length} members · ₹{(group.totalExpenses || 0).toLocaleString()} total</p>
-          </div>
-          <Link to={`/groups/${id}/add-expense`} className="btn btn-primary">+ Add Expense</Link>
-        </div>
+  <div className="group-detail-title">
+    <h1>{group.name}</h1>
+    <p>
+      {group.description} · {group.members?.length} members · ₹{(group.totalExpenses || 0).toLocaleString()} total
+    </p>
+  </div>
+
+  <div style={{ display: "flex", gap: "10px" }}>
+    <Link to={`/groups/${id}/add-expense`} className="btn btn-primary">
+      + Add Expense
+    </Link>
+
+    <button 
+      className="btn btn-danger"
+      onClick={handleDeleteGroup}
+    >
+      🗑 Delete Group
+    </button>
+  </div>
+</div>
 
         <div className="tabs">
           {['expenses', 'balances', 'members'].map(t => (
