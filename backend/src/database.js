@@ -1,5 +1,6 @@
 // In-memory database for SplitSmart
 // In production, replace with PostgreSQL/MongoDB
+require("./database");
 const mongoose = require("mongoose");
 const { v4: uuidv4 } = require('uuid');
 const bcrypt = require('bcryptjs');
