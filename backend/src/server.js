@@ -1,3 +1,5 @@
+const connectMongo = require("./mongo");
+connectMongo();
 const express = require("express");
 const cors = require("cors");
 
