@@ -1,3 +1,6 @@
+const connectMongo = require("./mongo");
+connectMongo();
+
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
